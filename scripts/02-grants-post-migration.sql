@@ -58,6 +58,12 @@ GRANT SELECT ON vessel_document_waivers TO neptune_api_role;
 GRANT SELECT, INSERT ON broker_vessel_authorities TO neptune_api_role;
 GRANT UPDATE (status, owner_accepted_at, owner_declined_at, ended_at, updated_at) ON broker_vessel_authorities TO neptune_api_role;
 
+-- An owner claiming a vessel from the broker who posted it (user rules
+-- 2026-11-30): the claim and its proof are made in neptune-api, with the
+-- broker told at once; reviewing and deciding it is neptune-admin's.
+GRANT SELECT, INSERT ON vessel_ownership_claims TO neptune_api_role;
+GRANT UPDATE (broker_notified_at, updated_at) ON vessel_ownership_claims TO neptune_api_role;
+
 -- Owner-set standby/blocked periods (PRD A4) are created and removed in
 -- neptune-api. No UPDATE on purpose: a period is replaced by deleting it
 -- and adding a new one, so nothing can quietly move its dates around.
